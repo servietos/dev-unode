@@ -1,0 +1,24 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # <app-id>_<container-name>_1
+      APP_HOST: dev-unode-acproxycam_web_1
+      # Port des Web-Terminals (ttyd) im Container.
+      # ACHTUNG: 7681 ist nur der ttyd-Standard und nicht geprüft.
+      APP_PORT: 7681
+
+  web:
+    image: ghcr.io/mann1x/acproxycam:1.6.1
+    restart: on-failure
+    stop_grace_period: 1m
+    ports:
+      # Kamera-Streams (Snapshot, MJPEG, HLS, FLV) für Home Assistant, VLC usw.
+      # Bei Port-Konflikt die linke Zahl ändern, z. B. "8090:8080".
+      - "8783:8080"
+    volumes:
+      # Konfiguration (SSH-/MQTT-Zugangsdaten werden verschlüsselt gespeichert)
+      - ${APP_DATA_DIR}/config:/etc/acproxycam
+      # Der Schlüssel zur Entschlüsselung wird aus der machine-id abgeleitet
+      - /etc/machine-id:/etc/machine-id:ro
