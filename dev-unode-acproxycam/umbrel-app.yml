@@ -1,0 +1,28 @@
+manifestVersion: 1
+id: dev-unode-acproxycam
+category: automation
+name: ACProxyCam
+version: "1.6.1"
+tagline: Kamera des Anycubic Kobra S1 lokal im Heimnetz streamen
+description: >-
+  ACProxyCam holt den Kamerastream eines Anycubic-Druckers (z. B. Kobra S1)
+  direkt aus dem Drucker und stellt ihn im lokalen Netz bereit, ganz ohne
+  Cloud. Verfügbar sind Snapshot, MJPEG, HLS und FLV, z. B. für Home Assistant.
+
+
+  Die Einrichtung (Drucker hinzufügen) erfolgt im Web-Terminal der App. Die
+  Streams sind danach unter http://<umbrel-ip>:8080 erreichbar.
+developer: mann1x
+website: https://github.com/mann1x/acproxycam
+dependencies: []
+repo: https://github.com/mann1x/acproxycam
+support: https://github.com/mann1x/acproxycam/issues
+# Muss im Store eindeutig sein (nicht dieselbe Zahl wie claude-code/openclaude)
+port: 7690
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: servietos
+releaseNotes: >-
+  Erste Version für umbrelOS mit ACProxyCam 1.6.1.
